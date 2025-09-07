@@ -20,20 +20,8 @@ ENV PATH="/root/.bun/bin:${PATH}"
 # Set working directory
 WORKDIR /app
 
-# Install Ruby dependencies
-COPY Gemfile* ./
-COPY gemfiles ./gemfiles
-RUN bundle install
-
-# Install Node dependencies
-COPY package.json bun.lockb* ./
-RUN bun install
-
 # Copy the rest of the application
 COPY . .
-
-# Create storage directory for SQLite databases
-#RUN mkdir -p storage
 
 # Expose ports
 EXPOSE 3000 3036
